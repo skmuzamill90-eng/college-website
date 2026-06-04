@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIS College - Quality Education</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">QIS COLLEGE</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#placements">Placements</a></li>
+                <li><a href="#exam">Exam</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="openModal('loginModal')">Login</button>
+                <button class="btn-signup" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+
+            <div class="user-menu" id="userMenu">
+                <div class="user-avatar" onclick="toggleDropdown()">
+                    <span id="userInitial">U</span>
+                </div>
+
+                <div class="dropdown" id="dropdown">
+                    <div class="dropdown-item" onclick="viewProfile()">Profile</div>
+                    <div class="dropdown-item" onclick="viewSettings()">Settings</div>
+                    <div class="dropdown-item" onclick="logout()">Logout</div>
+                </div>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <section id="home">
+        <div>
+            <h1>Welcome to QIS College</h1>
+            <p>Empowering Students with Quality Education</p>
+            <button class="hero-button" onclick="openModal('signupModal')">
+                Join Us Today
+            </button>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Us</h2>
+
+        <div class="about-content">
+            <p>
+                QIS College is a premier educational institution dedicated
+                to providing quality education and holistic development
+                to students.
+            </p>
+
+            <p>
+                Our mission is to foster academic excellence, innovation,
+                and character development in a supportive learning environment.
+            </p>
+        </div>
+    </section>
+
+    <!-- Academics -->
+    <section id="academics">
+        <h2>Academics</h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Engineering</h3>
+                <p>
+                    B.Tech programs in Computer Science, Electronics and communications,
+                    Mechanical and Civil Engineering.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Management</h3>
+                <p>
+                    MBA and BBA programs focusing on leadership and
+                    entrepreneurship.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Pharmacy</h3>
+                <p>
+                    B.Pharm,C.Pharm and M.Pharm programs with advanced facilities.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Placements -->
+    <section id="placements">
+        <h2>Placements</h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Top Recruiters</h3>
+                <p>Leading companies recruit from our campus every year.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Career Guidance</h3>
+                <p>
+                    Resume building, mock interviews and aptitude training.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>High Package Offers</h3>
+                <p>
+                    Students receive competitive salary packages from top companies.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Exam -->
+    <section id="exam">
+        <h2>Examinations</h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Exam Schedule</h3>
+                <p>
+                    Exams are conducted as per the academic calendar.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Hall Tickets</h3>
+                <p>
+                    Download hall tickets through the student portal.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Results & Grades</h3>
+                <p>
+                    Results are published online after examinations.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>Our Campus Gallery</h2>
+
+        <div class="gallery-container">
+            <img src="C:\Users\skmuz\Downloads\qis 1.png" alt="Campus View">
+            <img src="C:\Users\skmuz\Downloads\qis 2.webp" alt="College Building">
+            <img src="C:\Users\skmuz\Downloads\qis 3.jpg" alt="Garden view">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 QIS College. All Rights Reserved.</p>
+        <p>Building Future Leaders Through Quality Education</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+
+            <span class="modal-close"
+                onclick="closeModal('loginModal')">&times;</span>
+
+            <h2>Student Login</h2>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Login
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+
+            <span class="modal-close"
+                onclick="closeModal('signupModal')">&times;</span>
+
+            <h2>Student Registration</h2>
+
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Sign Up
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
